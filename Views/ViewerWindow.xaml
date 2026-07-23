@@ -1,0 +1,54 @@
+<Window x:Class="RemoteDesktop.Views.ViewerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Remote Desktop" Height="720" Width="1120"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF101010" FontFamily="Segoe UI"
+        Closing="OnClosing">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Connection bar -->
+        <Border Grid.Row="0" Background="{StaticResource RdpBlue}" Padding="10,6">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE977;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                               Foreground="White" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="HostLabel" Foreground="White" FontWeight="SemiBold"
+                               Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    <Border Width="1" Background="#55FFFFFF" Margin="14,2"/>
+                    <TextBlock x:Name="StatsLabel" Foreground="#DDFFFFFF" FontFamily="Consolas"
+                               FontSize="12" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Send File" Padding="10,4" Margin="4,0"
+                            Style="{StaticResource AccentButton}" Click="OnSendFile"/>
+                    <Button Content="Start (Ctrl+Esc)" Padding="10,4" Margin="4,0"
+                            Style="{StaticResource AccentButton}" Click="OnSendStart"/>
+                    <Button Content="Fit / Actual" Padding="10,4" Margin="4,0"
+                            Style="{StaticResource AccentButton}" Click="OnToggleFit"/>
+                    <Button Content="Disconnect" Padding="10,4" Margin="4,0"
+                            Background="#FFC42B1C" Style="{StaticResource AccentButton}" Click="OnDisconnect"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Remote screen -->
+        <ScrollViewer x:Name="Scroller" Grid.Row="1"
+                      HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                      Background="#FF101010">
+            <Grid x:Name="ImageHost" Background="#FF101010">
+                <Image x:Name="RemoteImage" Stretch="Uniform"
+                       RenderOptions.BitmapScalingMode="LowQuality"
+                       MouseMove="OnImageMouseMove"
+                       MouseDown="OnImageMouseDown"
+                       MouseUp="OnImageMouseUp"
+                       MouseWheel="OnImageMouseWheel"/>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>

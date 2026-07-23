@@ -1,0 +1,81 @@
+<Window x:Class="RemoteDesktop.Views.HostWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Remote Desktop — Hosting" Height="520" Width="620"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource RdpBg}" FontFamily="Segoe UI"
+        Closing="OnClosing">
+    <Grid Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource RdpBlue}" Padding="18,14">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE7F4;" FontFamily="Segoe MDL2 Assets" FontSize="26"
+                           Foreground="White" VerticalAlignment="Center"/>
+                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="HeaderTitle" Text="Sharing this computer"
+                               Foreground="White" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="HeaderSub" Foreground="#CCFFFFFF" FontSize="12"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Controls -->
+        <Border Grid.Row="1" Background="{StaticResource RdpPanel}" Margin="14,14,14,0"
+                CornerRadius="6" Padding="16" BorderBrush="#FFE1E1E1" BorderThickness="1">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <TextBlock Text="Image quality" FontWeight="SemiBold"/>
+                        <Slider x:Name="QualitySlider" Minimum="10" Maximum="95" Value="70"
+                                TickFrequency="5" IsSnapToTickEnabled="True"
+                                ValueChanged="OnQualityChanged"/>
+                        <TextBlock x:Name="QualityLabel" Foreground="{StaticResource RdpSubtle}" FontSize="11"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <TextBlock Text="Frame rate" FontWeight="SemiBold"/>
+                        <Slider x:Name="FpsSlider" Minimum="5" Maximum="30" Value="15"
+                                TickFrequency="1" IsSnapToTickEnabled="True"
+                                ValueChanged="OnFpsChanged"/>
+                        <TextBlock x:Name="FpsLabel" Foreground="{StaticResource RdpSubtle}" FontSize="11"/>
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                    <CheckBox x:Name="AllowControlCheck" Content="Allow remote control" IsChecked="True"
+                              VerticalAlignment="Center" Checked="OnAllowControl" Unchecked="OnAllowControl"/>
+                    <Button Content="Send File to Viewer" Margin="20,0,0,0" Padding="12,6"
+                            Style="{StaticResource AccentButton}" Click="OnSendFile"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Activity log -->
+        <Border Grid.Row="2" Background="#FF1E1E1E" Margin="14,12,14,0" CornerRadius="6">
+            <ScrollViewer x:Name="LogScroll" VerticalScrollBarVisibility="Auto" Padding="12">
+                <TextBlock x:Name="LogText" Foreground="#FFD6D6D6" FontFamily="Consolas"
+                           FontSize="12" TextWrapping="Wrap"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="3" Background="{StaticResource RdpPanel}" Margin="14" CornerRadius="6"
+                Padding="14,10" BorderBrush="#FFE1E1E1" BorderThickness="1">
+            <Grid>
+                <TextBlock x:Name="StatusLine" VerticalAlignment="Center"
+                           Foreground="{StaticResource RdpText}" Text="Waiting for a connection…"/>
+                <Button Content="Stop Hosting" HorizontalAlignment="Right" Padding="14,6"
+                        Background="#FFC42B1C" Style="{StaticResource AccentButton}" Click="OnStop"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
